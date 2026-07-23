@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Felices 9 Meses - La Bonita & El Grasshopper</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Una caja de regalo interactiva y un viaje de amor celebrando 9 meses de noviazgo entre la Bonita y el Grasshopper.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,600;0,800;1,400&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Particle Background Canvas -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Main Container -->
+    <div class="app-container">
+        
+        <!-- Header Section -->
+        <header class="romantic-header">
+            <div class="love-badge">23 Oct 2025 — 23 Jul 2026</div>
+            <h1 id="main-title">Nuestra Historia de Amor</h1>
+            <p class="subtitle">Celebrando 9 hermosos meses de noviazgo de</p>
+            <div class="lovers-names">
+                <span class="lover la-bonita">La Bonita</span>
+                <span class="heart-pulse">❤️</span>
+                <span class="lover el-grasshopper">El Grasshopper</span>
+            </div>
+            <div class="celebration-badge">¡Feliz Aniversario!</div>
+        </header>
+
+        <!-- Main Scenario & Gift Box -->
+        <main class="scenario-section">
+            <div class="scenario-instruction">
+                <p>Haz clic en la caja de regalo para descubrir lo que hay dentro...</p>
+            </div>
+            
+            <!-- Gift Box Container -->
+            <div class="gift-box-wrapper" id="gift-trigger">
+                <!-- Sparkle Effects -->
+                <div class="sparkles-container"></div>
+                
+                <div class="gift-box-3d" id="gift-box">
+                    <!-- Lid of the box -->
+                    <div class="gift-lid">
+                        <div class="lid-top"></div>
+                        <div class="lid-ribbon-v"></div>
+                        <div class="lid-ribbon-h"></div>
+                        <!-- Ribbon Bow (Gold & Red Ribbon) -->
+                        <div class="bow-container">
+                            <div class="bow-loop loop-left"></div>
+                            <div class="bow-loop loop-right"></div>
+                            <div class="bow-tail tail-left"></div>
+                            <div class="bow-tail tail-right"></div>
+                            <div class="bow-knot"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Box Body -->
+                    <div class="gift-body">
+                        <div class="body-front"></div>
+                        <div class="body-ribbon-v"></div>
+                        <div class="body-ribbon-h"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Opened Gift Content (Revealed after click) -->
+            <div class="gift-content-card hidden" id="gift-content">
+                <div class="inner-glow"></div>
+                <button class="close-btn" id="close-gift-btn" title="Cerrar Regalo">&times;</button>
+                
+                <h3>Tu Regalo Especial 🎵</h3>
+                <p class="gift-note">De mi corazón al tuyo. Nuestra melodía de amor.</p>
+                
+                <!-- Vinyl Player -->
+                <div class="player-wrapper">
+                    <div class="vinyl-container">
+                        <div class="vinyl-arm" id="vinyl-arm"></div>
+                        <div class="vinyl" id="vinyl-record">
+                            <div class="vinyl-label">
+                                <span class="label-title">Nuestra Canción</span>
+                                <span class="label-sub">9 Meses Juntos</span>
+                                <span class="label-date">Oct 23 — Jul 23</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Audio Player Controls -->
+                    <div class="audio-player">
+                        <audio id="romantic-audio" loop>
+                            <source src="assets/romantic_piano.mp3" type="audio/mpeg">
+                            Tu navegador no soporta el elemento de audio.
+                        </audio>
+                        
+                        <div class="track-info">
+                            <span class="track-title" id="current-track-name">Gymnopédie No. 1 - Satie</span>
+                            <span class="track-duration" id="track-time">0:00 / 0:00</span>
+                        </div>
+                        
+                        <!-- Progress Bar -->
+                        <div class="progress-container" id="progress-container">
+                            <div class="progress-bar" id="progress-bar"></div>
+                        </div>
+                        
+                        <div class="player-controls">
+                            <!-- Play/Pause Button -->
+                            <button class="player-btn play-pause-btn" id="play-btn" title="Reproducir/Pausar">
+                                <svg class="play-icon" viewBox="0 0 24 24" width="24" height="24">
+                                    <path d="M8 5v14l11-7z" fill="currentColor"/>
+                                </svg>
+                                <svg class="pause-icon hidden" viewBox="0 0 24 24" width="24" height="24">
+                                    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" fill="currentColor"/>
+                                </svg>
+                            </button>
+                            
+                            <!-- Volume Slider -->
+                            <div class="volume-container">
+                                <svg class="volume-icon" viewBox="0 0 24 24" width="20" height="20">
+                                    <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z" fill="currentColor"/>
+                                </svg>
+                                <input type="range" class="volume-slider" id="volume-slider" min="0" max="1" step="0.1" value="0.7">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Custom MP3 Upload Section -->
+                <div class="upload-section">
+                    <p class="upload-instruction">Puedes subir tu propia canción especial (.mp3) aquí:</p>
+                    <label for="mp3-file-input" class="custom-file-upload">
+                        <svg viewBox="0 0 24 24" width="18" height="18" style="margin-right: 8px;">
+                            <path d="M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5v-2z" fill="currentColor"/>
+                        </svg>
+                        Elegir archivo MP3
+                    </label>
+                    <input type="file" id="mp3-file-input" accept="audio/mp3, audio/mpeg">
+                    <p class="file-name-display" id="file-name-display">Ningún archivo seleccionado (sonando predeterminado)</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Our Journey / Cities Section -->
+        <section class="journey-section">
+            <h2 class="journey-title">El Escenario de Nuestro Viaje Juntos 🗺️</h2>
+            <p class="journey-subtitle">A lo largo de estos 9 meses, hemos coleccionado huellas y momentos inolvidables en estas hermosas ciudades:</p>
+            
+            <!-- SVG Connective Path for Cities -->
+            <div class="timeline-container">
+                <div class="timeline-line"></div>
+                
+                <!-- City 1: Guadalajara -->
+                <div class="city-card-wrapper left" id="city-guadalajara">
+                    <div class="city-node" data-city="Guadalajara">1</div>
+                    <div class="city-polaroid">
+                        <div class="polaroid-img-placeholder gdl">
+                            <span class="city-emoji">🏙️</span>
+                        </div>
+                        <div class="polaroid-text">
+                            <h3>Guadalajara</h3>
+                            <p class="city-date">Donde comenzó nuestra complicidad</p>
+                            <p class="city-desc">Calles coloniales, risas compartidas y el inicio de un sinfín de planes juntos.</p>
+                            <div class="memory-input-wrapper">
+                                <input type="text" class="memory-input" placeholder="Añade tu recuerdo aquí..." data-city="guadalajara">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- City 2: Queretaro -->
+                <div class="city-card-wrapper right" id="city-queretaro">
+                    <div class="city-node" data-city="Querétaro">2</div>
+                    <div class="city-polaroid">
+                        <div class="polaroid-img-placeholder qro">
+                            <span class="city-emoji">🏛️</span>
+                        </div>
+                        <div class="polaroid-text">
+                            <h3>Querétaro</h3>
+                            <p class="city-date">Caminatas bajo los acueductos</p>
+                            <p class="city-desc">Callejones llenos de magia e historia, noches de pláticas interminables y magia urbana.</p>
+                            <div class="memory-input-wrapper">
+                                <input type="text" class="memory-input" placeholder="Añade tu recuerdo aquí..." data-city="queretaro">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- City 3: Jocotepec -->
+                <div class="city-card-wrapper left" id="city-jocotepec">
+                    <div class="city-node" data-city="Jocotepec">3</div>
+                    <div class="city-polaroid">
+                        <div class="polaroid-img-placeholder joco">
+                            <span class="city-emoji">🍓</span>
+                        </div>
+                        <div class="polaroid-text">
+                            <h3>Jocotepec</h3>
+                            <p class="city-date">Tranquilidad frente a la laguna</p>
+                            <p class="city-desc">El sabor de la ribera, paseos relajantes en el malecón y la paz de mirarnos fijamente.</p>
+                            <div class="memory-input-wrapper">
+                                <input type="text" class="memory-input" placeholder="Añade tu recuerdo aquí..." data-city="jocotepec">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- City 4: Mazamitla -->
+                <div class="city-card-wrapper right" id="city-mazamitla">
+                    <div class="city-node" data-city="Mazamitla">4</div>
+                    <div class="city-polaroid">
+                        <div class="polaroid-img-placeholder maza">
+                            <span class="city-emoji">🌲</span>
+                        </div>
+                        <div class="polaroid-text">
+                            <h3>Mazamitla</h3>
+                            <p class="city-date">Frío, cabañas y abrazos cálidos</p>
+                            <p class="city-desc">El olor a pino, la neblina cubriéndolo todo y el pretexto perfecto para abrazarnos fuerte.</p>
+                            <div class="memory-input-wrapper">
+                                <input type="text" class="memory-input" placeholder="Añade tu recuerdo aquí..." data-city="mazamitla">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- City 5: Las Jaras -->
+                <div class="city-card-wrapper left" id="city-las-jaras">
+                    <div class="city-node" data-city="Las Jaras">5</div>
+                    <div class="city-polaroid">
+                        <div class="polaroid-img-placeholder jaras">
+                            <span class="city-emoji">💦</span>
+                        </div>
+                        <div class="polaroid-text">
+                            <h3>Las Jaras</h3>
+                            <p class="city-date">Aguas termales y relajación</p>
+                            <p class="city-desc">Un oasis de descanso, rodeados de naturaleza, sumergidos en tranquilidad y risas.</p>
+                            <div class="memory-input-wrapper">
+                                <input type="text" class="memory-input" placeholder="Añade tu recuerdo aquí..." data-city="lasjaras">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- City 6: Ixtapa -->
+                <div class="city-card-wrapper right" id="city-ixtapa">
+                    <div class="city-node" data-city="Ixtapa">6</div>
+                    <div class="city-polaroid">
+                        <div class="polaroid-img-placeholder ixtapa">
+                            <span class="city-emoji">🏖️</span>
+                        </div>
+                        <div class="polaroid-text">
+                            <h3>Ixtapa</h3>
+                            <p class="city-date">Brisa marina y atardeceres</p>
+                            <p class="city-desc">El rugir de las olas, calor en la piel, y caminar de la mano sintiendo la arena tibia.</p>
+                            <div class="memory-input-wrapper">
+                                <input type="text" class="memory-input" placeholder="Añade tu recuerdo aquí..." data-city="ixtapa">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- City 7: Zihuatanejo -->
+                <div class="city-card-wrapper left" id="city-zihuatanejo">
+                    <div class="city-node" data-city="Zihuatanejo">7</div>
+                    <div class="city-polaroid">
+                        <div class="polaroid-img-placeholder zihua">
+                            <span class="city-emoji">⛵</span>
+                        </div>
+                        <div class="polaroid-text">
+                            <h3>Zihuatanejo</h3>
+                            <p class="city-date">Encanto pesquero e intimidad</p>
+                            <p class="city-desc">Bahías tranquilas, cenar mariscos frescos bajo las luces, y la belleza de la sencillez marina.</p>
+                            <div class="memory-input-wrapper">
+                                <input type="text" class="memory-input" placeholder="Añade tu recuerdo aquí..." data-city="zihuatanejo">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- City 8: Puerto Vallarta -->
+                <div class="city-card-wrapper right" id="city-puerto-vallarta">
+                    <div class="city-node" data-city="Puerto Vallarta">8</div>
+                    <div class="city-polaroid">
+                        <div class="polaroid-img-placeholder vallarta">
+                            <span class="city-emoji">🌴</span>
+                        </div>
+                        <div class="polaroid-text">
+                            <h3>Puerto Vallarta</h3>
+                            <p class="city-date">El Malecón de los besos eternos</p>
+                            <p class="city-desc">El atardecer pintando el cielo de rosa y naranja, música de fondo y nosotros sintiéndonos infinitos.</p>
+                            <div class="memory-input-wrapper">
+                                <input type="text" class="memory-input" placeholder="Añade tu recuerdo aquí..." data-city="puertovallarta">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- City 9: Nuevo Nayarit -->
+                <div class="city-card-wrapper left" id="city-nuevo-nayarit">
+                    <div class="city-node" data-city="Nuevo Nayarit">9</div>
+                    <div class="city-polaroid">
+                        <div class="polaroid-img-placeholder nayarit">
+                            <span class="city-emoji">🌊</span>
+                        </div>
+                        <div class="polaroid-text">
+                            <h3>Nuevo Nayarit</h3>
+                            <p class="city-date">Playas interminables y horizontes</p>
+                            <p class="city-desc">La inmensidad del océano Pacífico frente a nosotros, recordando lo afortunados que somos.</p>
+                            <div class="memory-input-wrapper">
+                                <input type="text" class="memory-input" placeholder="Añade tu recuerdo aquí..." data-city="nuevonayarit">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- City 10: Santa Maria del Oro -->
+                <div class="city-card-wrapper right" id="city-santa-maria-del-oro">
+                    <div class="city-node" data-city="Santa María del Oro">10</div>
+                    <div class="city-polaroid">
+                        <div class="polaroid-img-placeholder samao">
+                            <span class="city-emoji">🌋</span>
+                        </div>
+                        <div class="polaroid-text">
+                            <h3>Santa María del Oro</h3>
+                            <p class="city-date">La magia de la laguna azul</p>
+                            <p class="city-desc">Rodeados por el misticismo del cráter, el agua reflejando el cielo, y el cierre de oro para estos 9 meses.</p>
+                            <div class="memory-input-wrapper">
+                                <input type="text" class="memory-input" placeholder="Añade tu recuerdo aquí..." data-city="santamaria">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="romantic-footer">
+            <p>Hecho con ❤️ para la Bonita de parte del Grasshopper</p>
+            <p class="footer-sub">23 de Julio de 2026 — Feliz Aniversario</p>
+        </footer>
+    </div>
+
+    <!-- Script File -->
+    <script src="script.js"></script>
+</body>
+</html>

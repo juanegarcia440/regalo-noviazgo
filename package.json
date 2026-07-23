@@ -1,0 +1,12 @@
+{
+  "name": "regalo-noviazgo",
+  "version": "1.0.0",
+  "description": "Caja de regalo interactiva y escenario de viajes por el noviazgo de La Bonita y El Grasshopper",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx -y serve . -l 3000"
+  },
+  "keywords": [],
+  "author": "Antigravity",
+  "license": "ISC"
+}
